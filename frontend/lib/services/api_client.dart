@@ -62,4 +62,9 @@ class ApiClient {
 
   Future<void> updateUser(UpdateUserRequest request) async =>
       await httpClient.patch("/auth/me", request);
+
+  Future<String> getVersion() async {
+    var response = await httpClient.get("/info/version");
+    return response.data;
+  }
 }

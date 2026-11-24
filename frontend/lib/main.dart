@@ -1,3 +1,4 @@
+import 'package:battlemap/services/info_service.dart';
 import 'package:flutter/material.dart';
 import 'package:battlemap/config/config.dart';
 import 'package:battlemap/routes.dart';
@@ -17,19 +18,16 @@ void main() async {
   final httpClient = await HttpClient.create(
     baseOptions: ApiClient.defaultOptions,
   );
-  final apiClient = ApiClient(httpClient);
 
-  final authService = AuthService(apiClient);
-  final mapService = MapService(apiClient);
-  final scanService = ScanService(apiClient);
-  final townshipService = TownshipService();
+  final apiClient = ApiClient(httpClient);
 
   runApp(
     MyApp(
-      authService: authService,
-      mapService: mapService,
-      scanService: scanService,
-      townshipService: townshipService,
+      authService: AuthService(apiClient),
+      mapService: MapService(apiClient),
+      scanService: ScanService(apiClient),
+      townshipService: TownshipService(),
+      infoService: InfoService(apiClient),
     ),
   );
 }
@@ -41,13 +39,15 @@ class MyApp extends StatelessWidget {
     required this._mapService,
     required this._scanService,
     required this._townshipService,
+    required this._infoService,
   });
 
   final AuthService _authService;
   final MapService _mapService;
   final ScanService _scanService;
   final TownshipService _townshipService;
-  // This widget is the root of your application.
+  final InfoService _infoService;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -55,6 +55,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: _authService),
         ChangeNotifierProvider.value(value: _mapService),
         ChangeNotifierProvider.value(value: _scanService),
+        Provider.value(value: _infoService),
         Provider.value(value: _townshipService),
       ],
       child: MaterialApp.router(
