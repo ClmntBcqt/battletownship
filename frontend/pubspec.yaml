@@ -48,6 +48,7 @@ dependencies:
   path_provider: ^2.1.6
   go_router: ^18.1.1
   intl4x: ^1.0.1
+  flutter_launcher_icons: ^0.14.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -105,10 +106,10 @@ flutter:
   fonts:
     - family: L1
       fonts:
-        - asset: fonts/L1.ttf
+        - asset: assets/fonts/L1.ttf
     - family: L2
       fonts:
-        - asset: fonts/L2.ttf
+        - asset: assets/fonts/L2.ttf
     - family: L4
       fonts:
-        - asset: fonts/L4.ttf
+        - asset: assets/fonts/L4.ttf

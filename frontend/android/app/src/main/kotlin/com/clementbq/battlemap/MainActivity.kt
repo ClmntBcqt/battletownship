@@ -1,4 +1,4 @@
-package com.example.frontend
+package com.clementbq.battlemap
 
 import io.flutter.embedding.android.FlutterActivity
 

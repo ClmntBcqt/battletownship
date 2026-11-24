@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
         Provider.value(value: _townshipService),
       ],
       child: MaterialApp.router(
-        title: 'Flutter Demo',
+        title: 'BattleMap',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
         routerConfig: getGoRouter(_authService),
       ),
