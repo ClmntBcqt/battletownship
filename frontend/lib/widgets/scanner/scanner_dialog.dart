@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/township_suggestion.dart';
-import 'package:frontend/services/map_service.dart';
-import 'package:frontend/widgets/scanner/camera.dart';
-import 'package:frontend/widgets/scanner/township_field.dart';
+import 'package:battlemap/dtos/township_suggestion.dart';
+import 'package:battlemap/services/map_service.dart';
+import 'package:battlemap/widgets/scanner/camera.dart';
+import 'package:battlemap/widgets/scanner/township_field.dart';
 import 'package:provider/provider.dart';
 
 class ScannerDialog extends StatefulWidget {

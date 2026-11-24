@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/user_infos.dart';
-import 'package:frontend/services/auth_service.dart';
-import 'package:frontend/utils/validators.dart';
-import 'package:frontend/widgets/settings/confirm_password_dialog.dart';
-import 'package:frontend/widgets/settings/user_info_field.dart';
+import 'package:battlemap/dtos/user_infos.dart';
+import 'package:battlemap/services/auth_service.dart';
+import 'package:battlemap/utils/validators.dart';
+import 'package:battlemap/widgets/settings/confirm_password_dialog.dart';
+import 'package:battlemap/widgets/settings/user_info_field.dart';
 import 'package:provider/provider.dart';
 
 class UserUpdateForm extends StatefulWidget {

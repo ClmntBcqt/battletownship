@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/widgets/help/help_dialog.dart';
+import 'package:battlemap/widgets/help/help_dialog.dart';
 
 class HelpButton extends StatelessWidget {
   const new({super.key});

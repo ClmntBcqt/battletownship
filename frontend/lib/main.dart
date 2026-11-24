@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/config/config.dart';
-import 'package:frontend/routes.dart';
-import 'package:frontend/services/api_client.dart';
-import 'package:frontend/services/auth_service.dart';
-import 'package:frontend/services/http_client.dart';
-import 'package:frontend/services/map_service.dart';
-import 'package:frontend/services/scans_service.dart';
-import 'package:frontend/services/township_service.dart';
+import 'package:battlemap/config/config.dart';
+import 'package:battlemap/routes.dart';
+import 'package:battlemap/services/api_client.dart';
+import 'package:battlemap/services/auth_service.dart';
+import 'package:battlemap/services/http_client.dart';
+import 'package:battlemap/services/map_service.dart';
+import 'package:battlemap/services/scans_service.dart';
+import 'package:battlemap/services/township_service.dart';
 import 'package:provider/provider.dart';
 
 void main() async {

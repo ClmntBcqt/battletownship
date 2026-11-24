@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/services/auth_service.dart';
-import 'package:frontend/widgets/auth/auth_form.dart';
+import 'package:battlemap/services/auth_service.dart';
+import 'package:battlemap/widgets/auth/auth_form.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 

@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
-import 'package:frontend/config/config.dart';
-import 'package:frontend/dtos/create_scan_request.dart';
-import 'package:frontend/dtos/login_request.dart';
-import 'package:frontend/dtos/register_request.dart';
-import 'package:frontend/dtos/scan.dart';
-import 'package:frontend/dtos/township.dart';
-import 'package:frontend/dtos/update_user_request.dart';
-import 'package:frontend/dtos/user_infos.dart';
-import 'package:frontend/services/http_client.dart';
+import 'package:battlemap/config/config.dart';
+import 'package:battlemap/dtos/create_scan_request.dart';
+import 'package:battlemap/dtos/login_request.dart';
+import 'package:battlemap/dtos/register_request.dart';
+import 'package:battlemap/dtos/scan.dart';
+import 'package:battlemap/dtos/township.dart';
+import 'package:battlemap/dtos/update_user_request.dart';
+import 'package:battlemap/dtos/user_infos.dart';
+import 'package:battlemap/services/http_client.dart';
 
 class ApiClient {
   static final defaultOptions = BaseOptions(

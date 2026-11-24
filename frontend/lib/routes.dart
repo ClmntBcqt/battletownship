@@ -1,10 +1,10 @@
-import 'package:frontend/pages/settings_page.dart';
-import 'package:frontend/pages/settings_user_page.dart';
-import 'package:frontend/services/auth_service.dart';
-import 'package:frontend/pages/auth_page.dart';
-import 'package:frontend/pages/map_page.dart';
-import 'package:frontend/pages/scan_page.dart';
-import 'package:frontend/widgets/shared/main_layout.dart';
+import 'package:battlemap/pages/settings_page.dart';
+import 'package:battlemap/pages/settings_user_page.dart';
+import 'package:battlemap/services/auth_service.dart';
+import 'package:battlemap/pages/auth_page.dart';
+import 'package:battlemap/pages/map_page.dart';
+import 'package:battlemap/pages/scan_page.dart';
+import 'package:battlemap/widgets/shared/main_layout.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter getGoRouter(AuthService authService) => GoRouter(

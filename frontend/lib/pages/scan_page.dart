@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/services/scans_service.dart';
-import 'package:frontend/widgets/scans/scan_grid.dart';
+import 'package:battlemap/services/scans_service.dart';
+import 'package:battlemap/widgets/scans/scan_grid.dart';
 import 'package:provider/provider.dart';
 
 class ScanPage extends StatefulWidget {

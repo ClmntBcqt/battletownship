@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/township_suggestion.dart';
-import 'package:frontend/services/township_service.dart';
+import 'package:battlemap/dtos/township_suggestion.dart';
+import 'package:battlemap/services/township_service.dart';
 import 'package:provider/provider.dart';
 
 class TownshipField extends StatefulWidget {

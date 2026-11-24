@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/township.dart';
-import 'package:frontend/services/map_service.dart';
-import 'package:frontend/widgets/shared/eb10_sign.dart';
+import 'package:battlemap/dtos/township.dart';
+import 'package:battlemap/services/map_service.dart';
+import 'package:battlemap/widgets/shared/eb10_sign.dart';
 import 'package:intl4x/datetime_format.dart';
 import 'package:provider/provider.dart';
 

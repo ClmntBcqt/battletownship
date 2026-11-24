@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/widgets/scans/filter_bar.dart';
-import 'package:frontend/widgets/scans/sorting_menu.dart';
+import 'package:battlemap/widgets/scans/filter_bar.dart';
+import 'package:battlemap/widgets/scans/sorting_menu.dart';
 
 class ScanGridHeader extends StatelessWidget {
   const new({super.key});

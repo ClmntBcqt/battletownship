@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:frontend/dtos/township_suggestion.dart';
+import 'package:battlemap/dtos/township_suggestion.dart';
 
 class TownshipService {
   final _httpClient = Dio(BaseOptions(baseUrl: "https://geo.api.gouv.fr"));

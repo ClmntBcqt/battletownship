@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/user_infos.dart';
-import 'package:frontend/widgets/settings/setting_section_title.dart';
-import 'package:frontend/widgets/settings/setting_tile.dart';
+import 'package:battlemap/dtos/user_infos.dart';
+import 'package:battlemap/widgets/settings/setting_section_title.dart';
+import 'package:battlemap/widgets/settings/setting_tile.dart';
 
 class UserSettings extends StatelessWidget {
   const new({super.key, required this._userInfos});

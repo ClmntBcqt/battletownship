@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/widgets/shared/eb10_sign.dart';
+import 'package:battlemap/widgets/shared/eb10_sign.dart';
 
 class HelpDialog extends StatelessWidget {
   const new({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/widgets/help/help_button.dart';
-import 'package:frontend/widgets/map/map.dart';
+import 'package:battlemap/widgets/help/help_button.dart';
+import 'package:battlemap/widgets/map/map.dart';
 
 class MapPage extends StatelessWidget {
   const new({super.key});

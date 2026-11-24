@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/utils/base64_bytes_converter.dart';
+import 'package:battlemap/utils/base64_bytes_converter.dart';
 
 part 'scan.freezed.dart';
 part 'scan.g.dart';

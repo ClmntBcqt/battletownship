@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/scan.dart';
-import 'package:frontend/services/api_client.dart';
+import 'package:battlemap/dtos/scan.dart';
+import 'package:battlemap/services/api_client.dart';
 import 'package:intl4x/collation.dart';
 
 class ScanService extends ChangeNotifier {

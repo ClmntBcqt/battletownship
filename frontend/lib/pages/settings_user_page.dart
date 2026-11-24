@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/services/auth_service.dart';
-import 'package:frontend/widgets/settings/user_update_form.dart';
+import 'package:battlemap/services/auth_service.dart';
+import 'package:battlemap/widgets/settings/user_update_form.dart';
 import 'package:provider/provider.dart';
 
 class SettingsUserPage extends StatelessWidget {

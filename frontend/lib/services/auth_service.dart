@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/login_request.dart';
-import 'package:frontend/dtos/register_request.dart';
-import 'package:frontend/dtos/update_user_request.dart';
-import 'package:frontend/dtos/user_infos.dart';
-import 'package:frontend/services/api_client.dart';
+import 'package:battlemap/dtos/login_request.dart';
+import 'package:battlemap/dtos/register_request.dart';
+import 'package:battlemap/dtos/update_user_request.dart';
+import 'package:battlemap/dtos/user_infos.dart';
+import 'package:battlemap/services/api_client.dart';
 
 class AuthService extends ChangeNotifier {
   final ApiClient _apiClient;

@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:frontend/dtos/create_scan_request.dart';
-import 'package:frontend/dtos/township.dart';
-import 'package:frontend/services/api_client.dart';
+import 'package:battlemap/dtos/create_scan_request.dart';
+import 'package:battlemap/dtos/township.dart';
+import 'package:battlemap/services/api_client.dart';
 
 class MapService extends ChangeNotifier {
   final ApiClient _apiClient;

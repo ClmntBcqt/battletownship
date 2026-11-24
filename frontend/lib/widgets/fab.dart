@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/services/map_service.dart';
-import 'package:frontend/widgets/scanner/scanner_dialog.dart';
+import 'package:battlemap/services/map_service.dart';
+import 'package:battlemap/widgets/scanner/scanner_dialog.dart';
 import 'package:provider/provider.dart';
 
 class Fab extends StatefulWidget {

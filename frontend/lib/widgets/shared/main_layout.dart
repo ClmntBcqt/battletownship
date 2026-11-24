@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/widgets/fab.dart';
-import 'package:frontend/widgets/shared/navbar.dart';
+import 'package:battlemap/widgets/fab.dart';
+import 'package:battlemap/widgets/shared/navbar.dart';
 import 'package:go_router/go_router.dart';
 
 class AppLayout extends StatefulWidget {
