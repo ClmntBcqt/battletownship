@@ -20,7 +20,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
       children: [
         SettingTile(
           child: SegmentedButton(
-            selectedIcon: getIcon(settingsService.darkModeSetting),
+            selectedIcon: getIcon(settingsService.themeMode),
             segments: [ThemeMode.dark, ThemeMode.system, ThemeMode.light]
                 .map(
                   (v) => ButtonSegment(
@@ -30,9 +30,9 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                   ),
                 )
                 .toList(),
-            selected: {settingsService.darkModeSetting},
+            selected: {settingsService.themeMode},
             onSelectionChanged: (value) async =>
-                settingsService.setDarkModeSetting(value.first),
+                settingsService.setThemeMode(value.first),
           ),
         ),
       ],

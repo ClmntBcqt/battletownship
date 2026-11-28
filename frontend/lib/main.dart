@@ -90,7 +90,7 @@ class MyApp extends StatelessWidget {
               ),
             ),
             routerConfig: router,
-            themeMode: settingsService.darkModeSetting,
+            themeMode: settingsService.themeMode,
           );
         },
       ),

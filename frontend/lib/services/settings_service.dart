@@ -4,14 +4,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsService(this._sharedPreferences) extends ChangeNotifier {
   final SharedPreferencesWithCache _sharedPreferences;
 
-  static const themeModeKey = "settings.themeMode";
+  static const _themeModeKey = "settings.themeMode";
 
-  ThemeMode get darkModeSetting =>
-      ThemeMode.values[_sharedPreferences.getInt(themeModeKey) ??
+  ThemeMode get themeMode =>
+      ThemeMode.values[_sharedPreferences.getInt(_themeModeKey) ??
           ThemeMode.system.index];
 
-  Future<void> setDarkModeSetting(ThemeMode setting) async {
-    await _sharedPreferences.setInt(themeModeKey, setting.index);
+  Future<void> setThemeMode(ThemeMode setting) async {
+    await _sharedPreferences.setInt(_themeModeKey, setting.index);
     notifyListeners();
   }
 }
