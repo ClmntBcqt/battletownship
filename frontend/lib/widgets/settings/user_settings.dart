@@ -10,29 +10,22 @@ class UserSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .start,
-      spacing: 16,
+    return SettingSection(
+      title: "Compte",
       children: [
-        SettingSectionTitle(title: "Compte"),
         SettingTile(
           route: "/settings/user",
-          child: Row(
-            spacing: 16,
+          icon: CircleAvatar(child: Icon(Icons.person)),
+          child: Column(
+            crossAxisAlignment: .start,
             children: [
-              CircleAvatar(child: Icon(Icons.person)),
-              Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(
-                    _userInfos.username,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  Text(
-                    _userInfos.email,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ],
+              Text(
+                _userInfos.username,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              Text(
+                _userInfos.email,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ],
           ),
