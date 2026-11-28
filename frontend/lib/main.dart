@@ -11,6 +11,7 @@ import 'package:battlemap/services/scans_service.dart';
 import 'package:battlemap/services/township_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   AppConfig.validate();
@@ -27,6 +28,10 @@ void main() async {
 
   final goRouter = getGoRouter(authService);
 
+  final sharedPreferences = await SharedPreferencesWithCache.create(
+    cacheOptions: SharedPreferencesWithCacheOptions(),
+  );
+
   runApp(
     MyApp(
       authService: authService,
@@ -34,7 +39,7 @@ void main() async {
       scanService: ScanService(apiClient),
       townshipService: TownshipService(),
       infoService: InfoService(apiClient),
-      settingsService: SettingsService(),
+      settingsService: SettingsService(sharedPreferences),
       router: goRouter,
     ),
   );

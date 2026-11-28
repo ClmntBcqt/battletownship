@@ -31,9 +31,8 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                 )
                 .toList(),
             selected: {settingsService.darkModeSetting},
-            onSelectionChanged: (value) => setState(() {
-              settingsService.darkModeSetting = value.first;
-            }),
+            onSelectionChanged: (value) async =>
+                settingsService.setDarkModeSetting(value.first),
           ),
         ),
       ],
