@@ -176,6 +176,8 @@ class _CameraState extends State<Camera> {
   }
 
   Future<void> _nextCamera() async {
+    if (_cameraController.value.isPreviewPaused) return;
+
     _selectedCameraIndex =
         (_selectedCameraIndex + 1) % _availableCameras.length;
 
