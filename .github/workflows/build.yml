@@ -7,8 +7,23 @@ on:
       - "v*"
 
 jobs:
+  check-version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: mikefarah/yq@master
+        with:
+          cmd: yq -e '("v" + .version) == "${{github.ref_name}}"' frontend/pubspec.yaml
+
+      - uses: mikefarah/yq@master
+        with:
+          cmd: yq -e -p xml -o yml '("v" + .Project.PropertyGroup.Version) == "${{github.ref_name}}"' backend/backend.csproj
+
   build-backend:
     runs-on: ubuntu-24.04
+    needs:
+      - check-version
     steps:
       - uses: actions/checkout@v7
 
@@ -40,6 +55,8 @@ jobs:
 
   build-web:
     runs-on: ubuntu-24.04
+    needs:
+      - check-version
     steps:
       - uses: actions/checkout@v7
 
@@ -55,6 +72,8 @@ jobs:
 
   build-apk:
     runs-on: ubuntu-24.04
+    needs:
+      - check-version
     steps:
       - uses: actions/checkout@v7
 
