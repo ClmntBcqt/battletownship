@@ -35,6 +35,26 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                 settingsService.setThemeMode(value.first),
           ),
         ),
+        SettingTile(
+          icon: Icon(Icons.camera_front),
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            spacing: 8,
+            children: [
+              Flexible(
+                child: Text(
+                  "Retourner horizontallement les photos prise avec la caméra frontale",
+                  softWrap: true,
+                ),
+              ),
+              Switch(
+                value: settingsService.flipFrontal,
+                onChanged: (value) async =>
+                    settingsService.setFlipFrontal(value),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

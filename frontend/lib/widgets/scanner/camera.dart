@@ -1,6 +1,9 @@
+import 'package:battlemap/services/settings_service.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:image/image.dart' as img;
 
 class Camera extends StatefulWidget {
   const new({super.key, required this.onPictureContent});
@@ -181,9 +184,12 @@ class _CameraState extends State<Camera> {
 
   Future<void> takePicture() async {
     await _cameraController.pausePreview();
-    var picture = await _cameraController.takePicture();
-    var pictureBytes = await picture.readAsBytes();
-    widget.onPictureContent(pictureBytes);
+    final picture = await _cameraController.takePicture();
+    final pictureBytes = await picture.readAsBytes();
+
+    final encodedPictureBytes = encodeImage(pictureBytes);
+
+    widget.onPictureContent(encodedPictureBytes);
     setState(() {});
   }
 
@@ -191,5 +197,18 @@ class _CameraState extends State<Camera> {
     widget.onPictureContent(null);
     await _cameraController.resumePreview();
     setState(() {});
+  }
+
+  Uint8List encodeImage(Uint8List pictureBytes) {
+    var image = img.decodeImage(pictureBytes);
+
+    if (image == null) throw Exception("Cannot decode image");
+
+    if (context.read<SettingsService>().flipFrontal &&
+        _selectedCamera.lensDirection == .front) {
+      image = img.flipHorizontal(image);
+    }
+
+    return img.encodePng(image);
   }
 }
