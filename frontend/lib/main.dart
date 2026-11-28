@@ -1,4 +1,5 @@
 import 'package:battlemap/services/info_service.dart';
+import 'package:battlemap/services/settings_service.dart';
 import 'package:flutter/material.dart';
 import 'package:battlemap/config/config.dart';
 import 'package:battlemap/routes.dart';
@@ -8,6 +9,7 @@ import 'package:battlemap/services/http_client.dart';
 import 'package:battlemap/services/map_service.dart';
 import 'package:battlemap/services/scans_service.dart';
 import 'package:battlemap/services/township_service.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -21,13 +23,19 @@ void main() async {
 
   final apiClient = ApiClient(httpClient);
 
+  final authService = AuthService(apiClient);
+
+  final goRouter = getGoRouter(authService);
+
   runApp(
     MyApp(
-      authService: AuthService(apiClient),
+      authService: authService,
       mapService: MapService(apiClient),
       scanService: ScanService(apiClient),
       townshipService: TownshipService(),
       infoService: InfoService(apiClient),
+      settingsService: SettingsService(),
+      router: goRouter,
     ),
   );
 }
@@ -40,6 +48,8 @@ class MyApp extends StatelessWidget {
     required this._scanService,
     required this._townshipService,
     required this._infoService,
+    required this._settingsService,
+    required this.router,
   });
 
   final AuthService _authService;
@@ -47,6 +57,9 @@ class MyApp extends StatelessWidget {
   final ScanService _scanService;
   final TownshipService _townshipService;
   final InfoService _infoService;
+  final SettingsService _settingsService;
+
+  final GoRouter router;
 
   @override
   Widget build(BuildContext context) {
@@ -57,11 +70,24 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: _scanService),
         Provider.value(value: _infoService),
         Provider.value(value: _townshipService),
+        ChangeNotifierProvider.value(value: _settingsService),
       ],
-      child: MaterialApp.router(
-        title: 'BattleMap',
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-        routerConfig: getGoRouter(_authService),
+      child: Builder(
+        builder: (context) {
+          SettingsService settingsService = context.watch<SettingsService>();
+          return MaterialApp.router(
+            title: 'BattleMap',
+            theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
+            darkTheme: ThemeData(
+              colorScheme: .fromSeed(
+                seedColor: Colors.indigo,
+                brightness: .dark,
+              ),
+            ),
+            routerConfig: router,
+            themeMode: settingsService.darkModeSetting,
+          );
+        },
       ),
     );
   }

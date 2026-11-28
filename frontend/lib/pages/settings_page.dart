@@ -1,3 +1,4 @@
+import 'package:battlemap/widgets/settings/general_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:battlemap/dtos/user_infos.dart';
 import 'package:battlemap/services/auth_service.dart';
@@ -14,9 +15,19 @@ class SettingsPage extends StatelessWidget {
       minimum: .only(left: 16, right: 16, top: 16),
       child: FutureBuilder<UserInfos>(
         future: userInfos,
-        builder: (_, snapshot) => snapshot.hasData
-            ? UserSettings(userInfos: snapshot.data!)
-            : Center(child: CircularProgressIndicator()),
+        builder: (_, snapshot) {
+          if (snapshot.hasData) {
+            return Column(
+              spacing: 16,
+              children: [
+                UserSettings(userInfos: snapshot.data!),
+                GeneralSettings(),
+              ],
+            );
+          } else {
+            return Center(child: CircularProgressIndicator());
+          }
+        },
       ),
     );
   }
