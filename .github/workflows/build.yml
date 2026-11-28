@@ -33,7 +33,7 @@ jobs:
 
       - run: cp backend/deploy.sh artifact/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: battletownship-backend-${{github.ref_name}}
           path: artifact/
@@ -48,7 +48,7 @@ jobs:
       - run: flutter build web --release --dart-define-from-file=config.json
         working-directory: frontend/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: battletownship-web-${{github.ref_name}}
           path: frontend/build/web
@@ -63,7 +63,7 @@ jobs:
       - run: flutter build apk --release --dart-define-from-file=config.json
         working-directory: frontend/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: battletownship-apk-${{github.ref_name}}
           path: frontend/build/app/outputs/flutter-apk/app-release.apk
@@ -81,17 +81,17 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: battletownship-backend-${{ github.ref_name }}
           path: dist/backend/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: battletownship-web-${{ github.ref_name }}
           path: dist/web/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: battletownship-apk-${{ github.ref_name }}
           path: dist/apk/
