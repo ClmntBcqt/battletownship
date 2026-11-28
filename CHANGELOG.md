@@ -5,6 +5,8 @@
 ### Feature 
 - add a name and an icon for the apk and the webapp
 - add a version check and update notification
+- add a dark theme setting
+- add a setting to flip pictures taken by the frontal camera
 
 ### Misc
 - start using semantic versioning
