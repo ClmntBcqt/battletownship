@@ -60,7 +60,7 @@ class _AuthPageState extends State<AuthPage> {
                 );
               } else {
                 context.go("/app/map");
-                return Placeholder();
+                return Container();
               }
             }
           },
