@@ -73,6 +73,7 @@ class EB10Sign extends StatelessWidget {
         style: textStyle.copyWith(
           fontFamily: 'L1',
           letterSpacing: textStyle.fontSize! * 0.2,
+          color: Colors.black,
         ),
       ),
     );
