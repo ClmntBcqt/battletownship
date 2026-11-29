@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-### Feature 
+### Features
 - add a name and an icon for the apk and the webapp
 - add a version check and update notification
 - add a dark theme setting
@@ -12,6 +12,7 @@
 ### Misc
 - start using semantic versioning
 - add CHANGELOG
+- add OSM attribution
 
 ## 1.3.0
 
