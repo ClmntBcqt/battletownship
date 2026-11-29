@@ -1,5 +1,4 @@
 import 'package:battlemap/services/settings_service.dart';
-import 'package:battlemap/widgets/settings/setting_section_title.dart';
 import 'package:battlemap/widgets/settings/setting_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -15,8 +14,8 @@ class _GeneralSettingsState extends State<GeneralSettings> {
   @override
   Widget build(BuildContext context) {
     SettingsService settingsService = context.watch<SettingsService>();
-    return SettingSection(
-      title: "Général",
+    return Column(
+      spacing: 8,
       children: [
         SettingTile(
           child: SegmentedButton(

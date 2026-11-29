@@ -16,10 +16,7 @@ class AuthPage extends StatefulWidget {
 }
 
 class _AuthPageState extends State<AuthPage> {
-  late final Future<
-    (bool isAuthenticated, String lastVersion, PackageInfo packageInfo)
-  >
-  _future;
+  late final Future<(bool isAuthenticated, String lastVersion)> _future;
 
   @override
   void initState() {
@@ -28,7 +25,7 @@ class _AuthPageState extends State<AuthPage> {
     _future = _initializeFuture();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final appVersion = (await _future).$3.version;
+      final appVersion = context.read<PackageInfo>().version;
       final lastVersion = (await _future).$2;
       await _checkVersion(lastVersion, appVersion);
     });
@@ -69,14 +66,12 @@ class _AuthPageState extends State<AuthPage> {
     );
   }
 
-  Future<(bool isAuthenticated, String lastVersion, PackageInfo packageInfo)>
-  _initializeFuture() async {
+  Future<(bool isAuthenticated, String lastVersion)> _initializeFuture() async {
     final authService = context.read<AuthService>();
     final infoService = context.read<InfoService>();
     return (
       await authService.isAuthenticated,
       await infoService.getVersionNumber(),
-      await PackageInfo.fromPlatform(),
     );
   }
 

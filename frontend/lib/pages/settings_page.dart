@@ -1,4 +1,5 @@
 import 'package:battlemap/widgets/settings/general_settings.dart';
+import 'package:battlemap/widgets/settings/information_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:battlemap/dtos/user_infos.dart';
 import 'package:battlemap/services/auth_service.dart';
@@ -12,16 +13,22 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final userInfos = context.read<AuthService>().userInfo;
     return SafeArea(
-      minimum: .only(left: 16, right: 16, top: 16),
+      minimum: .all(16),
       child: FutureBuilder<UserInfos>(
         future: userInfos,
         builder: (_, snapshot) {
           if (snapshot.hasData) {
             return Column(
-              spacing: 16,
+              mainAxisAlignment: .spaceBetween,
               children: [
-                UserSettings(userInfos: snapshot.data!),
-                GeneralSettings(),
+                Column(
+                  children: [
+                    UserSettings(userInfos: snapshot.data!),
+                    Divider(height: 16),
+                    GeneralSettings(),
+                  ],
+                ),
+                Column(children: [Divider(height: 16), InformationSettings()]),
               ],
             );
           } else {

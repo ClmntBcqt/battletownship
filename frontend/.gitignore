@@ -1,3 +1,6 @@
+# CHANGELOG asset (copied by ci/cd)
+assets/CHANGELOG.md
+
 # Miscellaneous
 *.class
 *.log

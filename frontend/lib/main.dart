@@ -10,6 +10,7 @@ import 'package:battlemap/services/map_service.dart';
 import 'package:battlemap/services/scans_service.dart';
 import 'package:battlemap/services/township_service.dart';
 import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,6 +33,8 @@ void main() async {
     cacheOptions: SharedPreferencesWithCacheOptions(),
   );
 
+  final packageInfo = await PackageInfo.fromPlatform();
+
   runApp(
     MyApp(
       authService: authService,
@@ -41,6 +44,7 @@ void main() async {
       infoService: InfoService(apiClient),
       settingsService: SettingsService(sharedPreferences),
       router: goRouter,
+      packageInfo: packageInfo,
     ),
   );
 }
@@ -55,6 +59,7 @@ class MyApp extends StatelessWidget {
     required this._infoService,
     required this._settingsService,
     required this.router,
+    required this._packageInfo,
   });
 
   final AuthService _authService;
@@ -63,6 +68,8 @@ class MyApp extends StatelessWidget {
   final TownshipService _townshipService;
   final InfoService _infoService;
   final SettingsService _settingsService;
+
+  final PackageInfo _packageInfo;
 
   final GoRouter router;
 
@@ -76,6 +83,7 @@ class MyApp extends StatelessWidget {
         Provider.value(value: _infoService),
         Provider.value(value: _townshipService),
         ChangeNotifierProvider.value(value: _settingsService),
+        Provider.value(value: _packageInfo),
       ],
       child: Builder(
         builder: (context) {

@@ -1,3 +1,4 @@
+import 'package:battlemap/pages/changelog_page.dart';
 import 'package:battlemap/pages/settings_page.dart';
 import 'package:battlemap/pages/settings_user_page.dart';
 import 'package:battlemap/services/auth_service.dart';
@@ -32,8 +33,10 @@ GoRouter getGoRouter(AuthService authService) => GoRouter(
       ],
     ),
 
-    GoRoute(path: "/settings/user", builder: (_, state) => SettingsUserPage()),
+    GoRoute(path: "/settings/user", builder: (_, _) => SettingsUserPage()),
 
     GoRoute(path: "/auth", builder: (_, _) => AuthPage()),
+
+    GoRoute(path: "/changelog", builder: (_, _) => ChangelogPage()),
   ],
 );
