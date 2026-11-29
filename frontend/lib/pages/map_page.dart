@@ -1,3 +1,4 @@
+import 'package:battlemap/widgets/map/map_attribution.dart';
 import 'package:flutter/material.dart';
 import 'package:battlemap/widgets/help/help_button.dart';
 import 'package:battlemap/widgets/map/map.dart';
@@ -11,6 +12,7 @@ class MapPage extends StatelessWidget {
       children: [
         MapWidget(),
         SafeArea(child: HelpButton()),
+        Align(alignment: .bottomLeft, child: MapAttribution()),
       ],
     );
   }
