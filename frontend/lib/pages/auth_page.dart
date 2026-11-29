@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:battlemap/services/auth_service.dart';
 import 'package:battlemap/widgets/auth/auth_form.dart';
 import 'package:go_router/go_router.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 class AuthPage extends StatefulWidget {
@@ -25,9 +24,9 @@ class _AuthPageState extends State<AuthPage> {
     _future = _initializeFuture();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final appVersion = context.read<PackageInfo>().version;
+      final infoService = context.read<InfoService>();
       final lastVersion = (await _future).$2;
-      await _checkVersion(lastVersion, appVersion);
+      await _checkVersion(lastVersion, infoService.appVersion);
     });
   }
 
@@ -69,10 +68,7 @@ class _AuthPageState extends State<AuthPage> {
   Future<(bool isAuthenticated, String lastVersion)> _initializeFuture() async {
     final authService = context.read<AuthService>();
     final infoService = context.read<InfoService>();
-    return (
-      await authService.isAuthenticated,
-      await infoService.getVersionNumber(),
-    );
+    return (await authService.isAuthenticated, await infoService.lastVersion);
   }
 
   Future<void> _checkVersion(String lastVersion, String appVersion) async {
