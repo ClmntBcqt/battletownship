@@ -7,6 +7,7 @@
 - add a version check and update notification
 - add a dark theme setting
 - add a setting to flip pictures taken by the frontal camera
+- add some information in settings page : version w/ changelog page, licenses and link to Github page
 
 ### Misc
 - start using semantic versioning
