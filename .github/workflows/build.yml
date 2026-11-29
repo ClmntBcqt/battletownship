@@ -58,8 +58,6 @@ jobs:
     needs:
       - check-version
     steps:
-      - uses: actions/checkout@v7
-
       - uses: ./.github/actions/flutter-setup
 
       - run: flutter build web --release --dart-define-from-file=config.json
@@ -75,8 +73,6 @@ jobs:
     needs:
       - check-version
     steps:
-      - uses: actions/checkout@v7
-
       - uses: ./.github/actions/flutter-setup
 
       - run: flutter build apk --release --dart-define-from-file=config.json
